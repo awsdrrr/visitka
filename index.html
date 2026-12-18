@@ -538,116 +538,127 @@
     </div>
 
     <script>
-        // --- Элементы ---
-        const mainScreen = document.getElementById('mainScreen');
-        const worksScreen = document.getElementById('worksScreen');
-        const goToWorks = document.getElementById('goToWorks');
-        const goBack = document.getElementById('goBack');
-
-        const fileInput = document.getElementById('fileInput');
-        const userPhoto = document.getElementById('userPhoto');
-        const placeholder = document.getElementById('placeholder');
-
-        const worksInput = document.getElementById('worksInput');
-        const gallery = document.getElementById('gallery');
-        const worksEmpty = document.getElementById('worksEmpty');
-
-        const PHOTO_KEY = 'visitingCardPhoto';
-        const WORKS_KEY = 'visitingCardWorks';
-
-        // --- Переключение экранов ---
-        goToWorks.addEventListener('click', () => {
-            mainScreen.classList.add('hidden');
-            worksScreen.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        goBack.addEventListener('click', () => {
-            worksScreen.classList.add('hidden');
-            mainScreen.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // --- Основное фото ---
-        const savedPhoto = localStorage.getItem(PHOTO_KEY);
-        if (savedPhoto) {
-            userPhoto.src = savedPhoto;
-            userPhoto.style.display = 'block';
-            placeholder.style.display = 'none';
+        // Простое и надёжное переключение экранов
+        function showWorks() {
+            var main = document.getElementById('mainScreen');
+            var works = document.getElementById('worksScreen');
+            if (main) main.style.display = 'none';
+            if (works) works.style.display = 'flex';
+            window.scrollTo(0, 0);
         }
 
-        fileInput.addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+        function showMain() {
+            var main = document.getElementById('mainScreen');
+            var works = document.getElementById('worksScreen');
+            if (works) works.style.display = 'none';
+            if (main) main.style.display = 'flex';
+            window.scrollTo(0, 0);
+        }
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const base64 = e.target.result;
-                userPhoto.src = base64;
-                userPhoto.style.display = 'block';
-                placeholder.style.display = 'none';
+        var btnToWorks = document.getElementById('goToWorks');
+        var btnBack = document.getElementById('goBack');
 
-                try {
-                    localStorage.setItem(PHOTO_KEY, base64);
-                } catch (error) {
-                    alert('Фото загружено, но не сохранилось: браузер не разрешает сохранять большие файлы.');
-                }
+        if (btnToWorks) btnToWorks.onclick = showWorks;
+        if (btnBack) btnBack.onclick = showMain;
+
+        // --- Основное фото ---
+        var PHOTO_KEY = 'visitingCardPhoto';
+        var WORKS_KEY = 'visitingCardWorks';
+
+        var userPhoto = document.getElementById('userPhoto');
+        var placeholder = document.getElementById('placeholder');
+        var fileInput = document.getElementById('fileInput');
+
+        var savedPhoto = localStorage.getItem(PHOTO_KEY);
+        if (savedPhoto && userPhoto) {
+            userPhoto.src = savedPhoto;
+            userPhoto.style.display = 'block';
+            if (placeholder) placeholder.style.display = 'none';
+        }
+
+        if (fileInput) {
+            fileInput.onchange = function(event) {
+                var file = event.target.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    userPhoto.src = e.target.result;
+                    userPhoto.style.display = 'block';
+                    if (placeholder) placeholder.style.display = 'none';
+                    try {
+                        localStorage.setItem(PHOTO_KEY, e.target.result);
+                    } catch (err) {
+                        alert('Фото загружено, но не сохранилось (слишком большой файл).');
+                    }
+                };
+                reader.readAsDataURL(file);
             };
-            reader.readAsDataURL(file);
-        });
+        }
 
         // --- Галерея работ ---
-        function loadWorks() {
-            const savedWorks = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
-            gallery.innerHTML = '';
+        var gallery = document.getElementById('gallery');
+        var worksEmpty = document.getElementById('worksEmpty');
+        var worksInput = document.getElementById('worksInput');
 
+        function loadWorks() {
+            if (!gallery) return;
+            var savedWorks = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
+            gallery.innerHTML = '';
             if (savedWorks.length === 0) {
-                gallery.appendChild(worksEmpty);
-                worksEmpty.style.display = 'block';
+                if (worksEmpty) {
+                    gallery.appendChild(worksEmpty);
+                    worksEmpty.style.display = 'block';
+                }
                 return;
             }
-
-            worksEmpty.style.display = 'none';
-            savedWorks.forEach((work, index) => {
-                const item = document.createElement('div');
+            savedWorks.forEach(function(work, index) {
+                var item = document.createElement('div');
                 item.className = 'gallery-item';
-
-                const img = document.createElement('img');
+                var img = document.createElement('img');
                 img.src = work;
-                img.alt = `Работа ${index + 1}`;
-
-                const btn = document.createElement('button');
+                var btn = document.createElement('button');
                 btn.className = 'delete-btn';
                 btn.innerHTML = '✕';
-                btn.title = 'Удалить';
-                btn.addEventListener('click', () => deleteWork(index));
-
+                btn.onclick = function() {
+                    var arr = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
+                    arr.splice(index, 1);
+                    localStorage.setItem(WORKS_KEY, JSON.stringify(arr));
+                    loadWorks();
+                };
                 item.appendChild(img);
                 item.appendChild(btn);
                 gallery.appendChild(item);
             });
         }
 
-        function saveWorksToStorage(works) {
-            try {
-                localStorage.setItem(WORKS_KEY, JSON.stringify(works));
-            } catch (error) {
-                alert('Не удалось сохранить: превышен лимит памяти браузера. Попробуйте загрузить фото меньшего размера.');
-            }
+        if (worksInput) {
+            worksInput.onchange = function(event) {
+                var files = Array.from(event.target.files);
+                if (files.length === 0) return;
+                var savedWorks = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
+                var processed = 0;
+                files.forEach(function(file) {
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        savedWorks.push(e.target.result);
+                        processed++;
+                        if (processed === files.length) {
+                            try {
+                                localStorage.setItem(WORKS_KEY, JSON.stringify(savedWorks));
+                            } catch (err) {
+                                alert('Не удалось сохранить: превышен лимит памяти.');
+                            }
+                            loadWorks();
+                            worksInput.value = '';
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            };
         }
 
-        function deleteWork(index) {
-            let savedWorks = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
-            savedWorks.splice(index, 1);
-            saveWorksToStorage(savedWorks);
-            loadWorks();
-        }
+        loadWorks();
+    </script>
 
-        worksInput.addEventListener('change', function(event) {
-            const files = Array.from(event.target.files);
-            if (files.length === 0) return;
-
-            const savedWorks = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
-
-            let processed = 0;
-            fi
+</body>
+</html>
