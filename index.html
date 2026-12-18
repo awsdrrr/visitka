@@ -460,14 +460,15 @@
             <!-- Левая колонка: Фото -->
             <div class="photo-section">
                 <div class="photo-frame" id="photoFrame">
-                    <div class="photo-placeholder" id="placeholder">
+                    <div class="photo-placeholder" id="placeholder" style="display:none;">
                         Нажмите «Загрузить фото» ниже,<br>чтобы выбрать картинку
                     </div>
-                    <img id="userPhoto" src="" alt="Русакова Ю. В." style="display:none;">
+                    <!-- Главное фото берётся из файла photo.jpg в репозитории -->
+                    <img id="userPhoto" src="photo.jpg" alt="Русакова Ю. В." style="display:block;">
                 </div>
 
                 <label class="upload-label">
-                    Загрузить фото
+                    Загрузить своё фото
                     <input type="file" accept="image/*" id="fileInput">
                 </label>
             </div>
@@ -569,6 +570,8 @@
         var placeholder = document.getElementById('placeholder');
         var fileInput = document.getElementById('fileInput');
 
+        // Если пользователь ранее загружал своё фото локально — показываем его.
+        // Иначе остаётся фото из репозитория (photo.jpg).
         var savedPhoto = localStorage.getItem(PHOTO_KEY);
         if (savedPhoto && userPhoto) {
             userPhoto.src = savedPhoto;
