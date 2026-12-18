@@ -20,7 +20,6 @@
             align-items: center;
             min-height: 100vh;
             padding: 20px;
-            transition: opacity 0.4s ease;
         }
 
         .screen {
@@ -98,13 +97,6 @@
         }
 
         .photo-frame img:hover { transform: scale(1.03); }
-
-        .photo-placeholder {
-            color: #b59a92;
-            font-size: 0.85rem;
-            text-align: center;
-            padding: 20px;
-        }
 
         .info-section {
             flex: 1;
@@ -353,6 +345,9 @@
             border: 3px solid #ffffff;
             box-shadow: 0 6px 18px rgba(130, 100, 90, 0.12);
             background: #f5ece8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .gallery-item img {
@@ -364,6 +359,13 @@
         }
 
         .gallery-item:hover img { transform: scale(1.05); }
+
+        .fallback {
+            color: #b59a92;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 10px;
+        }
 
         @media (max-width: 768px) {
             .card { flex-direction: column; max-width: 450px; }
@@ -390,8 +392,9 @@
     <div class="screen" id="mainScreen">
         <div class="card">
             <div class="photo-section">
-                <div class="photo-frame" id="photoFrame">
-                    <img id="userPhoto" src="photo.jpg" alt="Русакова Ю. В." style="display:block;">
+                <div class="photo-frame">
+                    <!-- Главное фото: photo.jpeg -->
+                    <img src="photo.jpeg" alt="Русакова Ю. В.">
                 </div>
             </div>
 
@@ -439,7 +442,7 @@
         </div>
     </div>
 
-    <!-- ЭКРАН 2: Галерея работ (9 фото) -->
+    <!-- ЭКРАН 2: Галерея работ (папка work/) -->
     <div class="screen hidden" id="worksScreen">
         <div class="gallery-card">
             <div class="gallery-header">
@@ -448,15 +451,16 @@
             </div>
 
             <div class="gallery-grid" id="gallery">
-                <div class="gallery-item"><img src="works/work1.jpg" alt="Работа 1"></div>
-                <div class="gallery-item"><img src="works/work2.jpg" alt="Работа 2"></div>
-                <div class="gallery-item"><img src="works/work3.jpg" alt="Работа 3"></div>
-                <div class="gallery-item"><img src="works/work4.heic" alt="Работа 4"></div>
-                <div class="gallery-item"><img src="works/work5.jpg" alt="Работа 5"></div>
-                <div class="gallery-item"><img src="works/work6.jpg" alt="Работа 6"></div>
-                <div class="gallery-item"><img src="works/work7.jpg" alt="Работа 7"></div>
-                <div class="gallery-item"><img src="works/work8.jpg" alt="Работа 8"></div>
-                <div class="gallery-item"><img src="works/work9.jpg" alt="Работа 9"></div>
+                <!-- 9 работ из папки work/ -->
+                <div class="gallery-item"><img src="work/work1.jpg" alt="Работа 1" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 1<br>не найдено</div>'"></div>
+                <div class="gallery-item"><img src="work/work2.jpg" alt="Работа 2" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 2<br>не найдено</div>'"></div>
+                <div class="gallery-item"><img src="work/work3.jpg" alt="Работа 3" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 3<br>не найдено</div>'"></div>
+                <div class="gallery-item"><img src="work/work4.heic" alt="Работа 4" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 4<br>не найдено</div>'"></div>
+                <div class="gallery-item"><img src="work/work5.jpg" alt="Работа 5" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 5<br>не найдено</div>'"></div>
+                <div class="gallery-item"><img src="work/work6.jpg" alt="Работа 6" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 6<br>не найдено</div>'"></div>
+                <div class="gallery-item"><img src="work/work7.jpg" alt="Работа 7" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 7<br>не найдено</div>'"></div>
+                <div class="gallery-item"><img src="work/work8.jpg" alt="Работа 8" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 8<br>не найдено</div>'"></div>
+                <div class="gallery-item"><img src="work/work9.jpg" alt="Работа 9" onerror="this.style.display='none';this.parentNode.innerHTML+='<div class=fallback>Фото 9<br>не найдено</div>'"></div>
             </div>
         </div>
     </div>
