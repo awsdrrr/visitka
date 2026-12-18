@@ -23,7 +23,6 @@
             transition: opacity 0.4s ease;
         }
 
-        /* Обёртка для переключения экранов */
         .screen {
             width: 100%;
             display: flex;
@@ -32,9 +31,7 @@
             animation: fadeIn 0.4s ease;
         }
 
-        .screen.hidden {
-            display: none;
-        }
+        .screen.hidden { display: none; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -281,9 +278,7 @@
             transform: translateY(-2px);
         }
 
-        .works-button:hover::after {
-            transform: translateX(4px);
-        }
+        .works-button:hover::after { transform: translateX(4px); }
 
         /* --- Экран галереи --- */
         .gallery-card {
@@ -390,48 +385,7 @@
             transition: transform 0.4s ease;
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-
-        .delete-btn {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.85);
-            color: #9c7a6e;
-            border: 1px solid #f0dfd9;
-            font-size: 0.8rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease, background 0.3s ease;
-        }
-
-        .gallery-item:hover .delete-btn {
-            opacity: 1;
-        }
-
-        .delete-btn:hover {
-            background: #f5e2dc;
-            color: #6b5b56;
-        }
-
-        .works-empty {
-            text-align: center;
-            color: #b59a92;
-            font-size: 0.95rem;
-            padding: 50px 20px;
-            border: 1px dashed #f0dfd9;
-            border-radius: 16px;
-            background: #fcf8f6;
-            grid-column: 1 / -1;
-        }
+        .gallery-item:hover img { transform: scale(1.05); }
 
         @media (max-width: 768px) {
             .card { flex-direction: column; max-width: 450px; }
@@ -457,23 +411,12 @@
     <!-- ЭКРАН 1: Визитка -->
     <div class="screen" id="mainScreen">
         <div class="card">
-            <!-- Левая колонка: Фото -->
             <div class="photo-section">
                 <div class="photo-frame" id="photoFrame">
-                    <div class="photo-placeholder" id="placeholder" style="display:none;">
-                        Нажмите «Загрузить фото» ниже,<br>чтобы выбрать картинку
-                    </div>
-                    <!-- Главное фото берётся из файла photo.jpg в репозитории -->
-                    <img id="userPhoto" src="photo.jpeg" alt="Русакова Ю. В." style="display:block;">
+                    <img id="userPhoto" src="photo.jpg" alt="Русакова Ю. В." style="display:block;">
                 </div>
-
-                <label class="upload-label">
-                    Загрузить своё фото
-                    <input type="file" accept="image/*" id="fileInput">
-                </label>
             </div>
 
-            <!-- Правая колонка: Информация -->
             <div class="info-section">
                 <div class="divider"></div>
                 <h1>Русакова Ю. В.</h1>
@@ -513,7 +456,6 @@
                     </ul>
                 </div>
 
-                <!-- Кнопка перехода в галерею -->
                 <button class="works-button" id="goToWorks">Мои работы</button>
             </div>
         </div>
@@ -524,143 +466,38 @@
         <div class="gallery-card">
             <div class="gallery-header">
                 <h2>Мои работы</h2>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <label class="upload-label" style="margin-top: 0;">
-                        Добавить работу
-                        <input type="file" accept="image/*" multiple id="worksInput">
-                    </label>
-                    <button class="back-button" id="goBack">Назад к визитке</button>
-                </div>
+                <button class="back-button" id="goBack">Назад к визитке</button>
             </div>
+
             <div class="gallery-grid" id="gallery">
-                <div class="works-empty" id="worksEmpty">Пока нет загруженных работ ✧<br>Нажмите «Добавить работу», чтобы выбрать фото</div>
+                <!-- 8 фото прямо из папки works/ в репозитории -->
+                <div class="gallery-item"><img src="works/work1.jpg" alt="Работа 1"></div>
+                <div class="gallery-item"><img src="works/work2.jpg" alt="Работа 2"></div>
+                <div class="gallery-item"><img src="works/work3.jpg" alt="Работа 3"></div>
+                <div class="gallery-item"><img src="works/work4.jpg" alt="Работа 4"></div>
+                <div class="gallery-item"><img src="works/work5.jpg" alt="Работа 5"></div>
+                <div class="gallery-item"><img src="works/work6.jpg" alt="Работа 6"></div>
+                <div class="gallery-item"><img src="works/work7.jpg" alt="Работа 7"></div>
+                <div class="gallery-item"><img src="works/work8.jpg" alt="Работа 8"></div>
             </div>
         </div>
     </div>
 
     <script>
-        // Простое и надёжное переключение экранов
         function showWorks() {
-            var main = document.getElementById('mainScreen');
-            var works = document.getElementById('worksScreen');
-            if (main) main.style.display = 'none';
-            if (works) works.style.display = 'flex';
+            document.getElementById('mainScreen').style.display = 'none';
+            document.getElementById('worksScreen').style.display = 'flex';
             window.scrollTo(0, 0);
         }
 
         function showMain() {
-            var main = document.getElementById('mainScreen');
-            var works = document.getElementById('worksScreen');
-            if (works) works.style.display = 'none';
-            if (main) main.style.display = 'flex';
+            document.getElementById('worksScreen').style.display = 'none';
+            document.getElementById('mainScreen').style.display = 'flex';
             window.scrollTo(0, 0);
         }
 
-        var btnToWorks = document.getElementById('goToWorks');
-        var btnBack = document.getElementById('goBack');
-
-        if (btnToWorks) btnToWorks.onclick = showWorks;
-        if (btnBack) btnBack.onclick = showMain;
-
-        // --- Основное фото ---
-        var PHOTO_KEY = 'visitingCardPhoto';
-        var WORKS_KEY = 'visitingCardWorks';
-
-        var userPhoto = document.getElementById('userPhoto');
-        var placeholder = document.getElementById('placeholder');
-        var fileInput = document.getElementById('fileInput');
-
-        // Если пользователь ранее загружал своё фото локально — показываем его.
-        // Иначе остаётся фото из репозитория (photo.jpg).
-        var savedPhoto = localStorage.getItem(PHOTO_KEY);
-        if (savedPhoto && userPhoto) {
-            userPhoto.src = savedPhoto;
-            userPhoto.style.display = 'block';
-            if (placeholder) placeholder.style.display = 'none';
-        }
-
-        if (fileInput) {
-            fileInput.onchange = function(event) {
-                var file = event.target.files[0];
-                if (!file) return;
-                var reader = new FileReader();
-                reader.onload = function(e) {
-                    userPhoto.src = e.target.result;
-                    userPhoto.style.display = 'block';
-                    if (placeholder) placeholder.style.display = 'none';
-                    try {
-                        localStorage.setItem(PHOTO_KEY, e.target.result);
-                    } catch (err) {
-                        alert('Фото загружено, но не сохранилось (слишком большой файл).');
-                    }
-                };
-                reader.readAsDataURL(file);
-            };
-        }
-
-        // --- Галерея работ ---
-        var gallery = document.getElementById('gallery');
-        var worksEmpty = document.getElementById('worksEmpty');
-        var worksInput = document.getElementById('worksInput');
-
-        function loadWorks() {
-            if (!gallery) return;
-            var savedWorks = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
-            gallery.innerHTML = '';
-            if (savedWorks.length === 0) {
-                if (worksEmpty) {
-                    gallery.appendChild(worksEmpty);
-                    worksEmpty.style.display = 'block';
-                }
-                return;
-            }
-            savedWorks.forEach(function(work, index) {
-                var item = document.createElement('div');
-                item.className = 'gallery-item';
-                var img = document.createElement('img');
-                img.src = work;
-                var btn = document.createElement('button');
-                btn.className = 'delete-btn';
-                btn.innerHTML = '✕';
-                btn.onclick = function() {
-                    var arr = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
-                    arr.splice(index, 1);
-                    localStorage.setItem(WORKS_KEY, JSON.stringify(arr));
-                    loadWorks();
-                };
-                item.appendChild(img);
-                item.appendChild(btn);
-                gallery.appendChild(item);
-            });
-        }
-
-        if (worksInput) {
-            worksInput.onchange = function(event) {
-                var files = Array.from(event.target.files);
-                if (files.length === 0) return;
-                var savedWorks = JSON.parse(localStorage.getItem(WORKS_KEY) || '[]');
-                var processed = 0;
-                files.forEach(function(file) {
-                    var reader = new FileReader();
-                    reader.onload = function(e) {
-                        savedWorks.push(e.target.result);
-                        processed++;
-                        if (processed === files.length) {
-                            try {
-                                localStorage.setItem(WORKS_KEY, JSON.stringify(savedWorks));
-                            } catch (err) {
-                                alert('Не удалось сохранить: превышен лимит памяти.');
-                            }
-                            loadWorks();
-                            worksInput.value = '';
-                        }
-                    };
-                    reader.readAsDataURL(file);
-                });
-            };
-        }
-
-        loadWorks();
+        document.getElementById('goToWorks').onclick = showWorks;
+        document.getElementById('goBack').onclick = showMain;
     </script>
 
 </body>
